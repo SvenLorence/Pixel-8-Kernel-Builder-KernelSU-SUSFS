@@ -57,7 +57,7 @@ jobs:
 
 
       - name: Build Kernel
-        run: ./build_ksu.sh --${{ matrix.firmware }} --${{ matrix.ksu_type }}
+        run: ./build_ksu.sh --${{ matrix.firmware }} --${{ matrix.ksu_type }} --no-features
         env:
           GH_TOKEN: ${{ github.token }}
 
