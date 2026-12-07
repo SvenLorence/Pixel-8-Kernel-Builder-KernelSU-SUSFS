@@ -58,7 +58,7 @@ jobs:
           log() { printf '\nℹ️ ==> %s\n' "$1"; }
 
           log "Download Beta factory"
-          wget --progress=dot:mega "https://dl.google.com/developers/android/cinnamonbun/images/factory/${{ inputs.link_beta }}"
+          wget --progress=dot:mega "https://dl.google.com/developers/android/daifuku/images/factory/${{ inputs.link_beta }}"
           unzip ${{ inputs.link_beta }} -d temp_beta
           unzip $(find "$PWD/temp_beta" -type f -name '*.zip') boot.img init_boot.img -d .
           mv boot.img boot_beta.img
