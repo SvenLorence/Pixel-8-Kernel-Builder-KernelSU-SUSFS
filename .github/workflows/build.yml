@@ -54,10 +54,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y p7zip-full zip git curl wget
 
-
-
       - name: Build Kernel
-        run: ./build_ksu.sh --${{ matrix.firmware }} --${{ matrix.ksu_type }} --no-features
+        run: |
+          if [ "${{ matrix.ksu_type }}" == "ksun" ]; then
+            ./build_ksu.sh --${{ matrix.firmware }} --${{ matrix.ksu_type }} --no-features --no-susfs
+          else
+            ./build_ksu.sh --${{ matrix.firmware }} --${{ matrix.ksu_type }} --no-features
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
 
