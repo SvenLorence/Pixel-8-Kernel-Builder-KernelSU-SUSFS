@@ -337,7 +337,7 @@ if [[ "$USE_SUSFS" == "1" ]]; then
   apply_patch_file "$AOSP" "${PROJECT_ROOT}/susfs4ksu/kernel_patches/50_add_susfs_in_gki-${GKI_VERSION}.patch" 1
   
   if [[ "$KSU_TYPE" == "KernelSU" ]]; then
-    apply_patch_file "$AOSP/$KSU_TYPE" "${PROJECT_ROOT}/susfs4ksu/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch"
+    apply_patch_file "$AOSP/$KSU_TYPE" "${PROJECT_ROOT}/susfs4ksu/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch" 1
   fi
 fi
 
@@ -346,15 +346,21 @@ fi
 # ==============================================================================
 
 # Применение патчей из папок patches/susfs в зависимости от версии susfs.
-if [[ "$USE_SUSFS" == "1" ]]; then
-  log "Patching Kernel Source from $PATCH_DIR"
-  if [[ -d "$PATCH_DIR" ]]; then
-    for patch_file in "$PATCH_DIR"/*.patch; do
-      if [[ -f "$patch_file" ]]; then
-        apply_patch_file "$AOSP" "$patch_file"
-      fi
-    done
-  fi
+if [[ "$USE_SUSFS" == "1" && -d "$PATCH_DIR" && -n "$(ls "$PATCH_DIR")" ]]; then
+  log "Patching Kernel Source after SUSFS patch"
+  for patch_file in "$PATCH_DIR"/*.patch; do
+    [[ -f "$patch_file" ]] || continue
+    apply_patch_file "$AOSP" "$patch_file"
+  done
+fi
+
+PATCH_DIR_KSU="${PROJECT_ROOT}/patches/susfs/${KSU_TYPE}"
+if [[ "$USE_SUSFS" == "1" && -d "$PATCH_DIR_KSU" && -n "$(ls "$PATCH_DIR_KSU")" ]]; then
+  log "Patching KSU Source after SUSFS patch"
+  for patch_file in "$PATCH_DIR_KSU"/*.patch; do
+    [[ -f "$patch_file" ]] || continue
+    apply_patch_file "${AOSP}/${KSU_TYPE}" "$patch_file"
+  done
 fi
 
 log "Install Baseband-guard"
