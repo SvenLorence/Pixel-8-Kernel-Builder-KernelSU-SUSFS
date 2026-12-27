@@ -363,11 +363,16 @@ if [[ "$USE_SUSFS" == "1" && -d "$PATCH_DIR_KSU" && -n "$(ls "$PATCH_DIR_KSU")" 
   done
 fi
 
-log "Install Baseband-guard"
+log "Integrate Baseband-guard"
 cd "$AOSP"
 wget -O- https://github.com/vc-teahouse/Baseband-guard/raw/main/setup.sh | bash
 tee -a "${DEVICE_DEFCONFIG}" > /dev/null <<< CONFIG_BBG=y
 sed -i '/^config LSM$/,/^help$/{ /^[[:space:]]*default/ { /baseband_guard/! s/selinux/selinux,baseband_guard/ } }' "$AOSP/security/Kconfig"
+
+log "Integrate NoMount"
+cd "$AOSP"
+curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s dev
+
 
 if [[ "${USE_FEATURES}" == "1" ]]; then
   if [[ -f "${PROJECT_ROOT}/patches/features.sh" ]]; then

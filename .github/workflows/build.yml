@@ -159,6 +159,7 @@ jobs:
           - **Root**: KernelSU
           - **SUSFS**: patched to hide root
           - **Baseband-guard**: LSM module blocking unauthorized writes to critical partitions (modem/baseband protection)
+          - **NoMount**: redirects files and directories through VFS without creating mounts. Get the module here: [maxsteeel/nomount](https://github.com/maxsteeel/nomount/releases)
           - **Custom manager signature**: a manager with package and app name spoofing; get it here: [SvenLorence/KernelSU](https://github.com/SvenLorence/KernelSU)
 
           ### ⚡ How to flash (Installation)
