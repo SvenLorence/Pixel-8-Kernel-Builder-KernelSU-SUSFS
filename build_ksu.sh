@@ -373,7 +373,6 @@ log "Integrate NoMount"
 cd "$AOSP"
 curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -s dev
 
-
 if [[ "${USE_FEATURES}" == "1" ]]; then
   if [[ -f "${PROJECT_ROOT}/patches/features.sh" ]]; then
     source "${PROJECT_ROOT}/patches/features.sh"
